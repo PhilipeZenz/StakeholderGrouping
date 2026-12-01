@@ -117,7 +117,7 @@ quite unusable with an increasing chance for inputs than cannot be processed
 within agreeable time. Some inputs that I have tested ran for many hours without
 finding a solution.
 
-Note the exponential scale of the y-axis:
+Note the logarithmic scale of the y-axis:
 
 ![Run time depending on number of
 stakeholders](/results/stat/RisingStakeholders-1500-Objects-byNumStakeholdersTo50WithoutBFLogY.png)
