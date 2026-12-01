@@ -1,0 +1,136 @@
+name: Build Stakeholder Grouping
+
+on:
+  push:
+    branches: [ "master" ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ "master" ]
+
+jobs:
+  build:
+    runs-on: ${{ matrix.os }}
+
+    strategy:
+      fail-fast: false
+    
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        build_type: [Debug, Release]
+        compiler: [gcc, msvc]
+        include:
+          - os: windows-latest
+            compiler: msvc
+            c_compiler: cl
+            cpp_compiler: cl
+          - os: ubuntu-latest
+            compiler: gcc
+            c_compiler: gcc
+            cpp_compiler: g++
+        exclude:
+          - os: windows-latest
+            compiler: gcc
+          - os: ubuntu-latest
+            compiler: msvc
+
+    steps:
+    - uses: actions/checkout@v6
+
+    - name: Set reusable strings
+      # Turn repeated input strings (such as the build output directory) into step outputs. These step outputs can be used throughout the workflow file.
+      id: strings
+      shell: bash
+      run: |
+        echo "build-output-dir=${{ github.workspace }}/build" >> "$GITHUB_OUTPUT"
+
+    - name: Configure CMake
+      # Configure CMake in a 'build' subdirectory. `CMAKE_BUILD_TYPE` is only required if you are using a single-configuration generator such as make.
+      # See https://cmake.org/cmake/help/latest/variable/CMAKE_BUILD_TYPE.html?highlight=cmake_build_type
+      run: >
+        cmake -B ${{ steps.strings.outputs.build-output-dir }}
+        -DCMAKE_CXX_COMPILER=${{ matrix.cpp_compiler }}
+        -DCMAKE_BUILD_TYPE=${{ matrix.build_type }}
+        -S ${{ github.workspace }}
+
+    - name: Build
+      run: cmake --build ${{ steps.strings.outputs.build-output-dir }} --config ${{ matrix.build_type }}
+
+    - name: Validation tests
+      # Compares all algorithms with each other on thousands of random inputs
+      # (small: with BruteForce, standard: without). The program always exits with 0,
+      # therefore the summary line "Errored: 0" is checked instead of the exit code.
+      shell: bash
+      working-directory: ${{ steps.strings.outputs.build-output-dir }}
+      run: |
+        set -o pipefail
+        EXE=$(find . -type f \( -name StakeholderGrouping -o -name StakeholderGrouping.exe \) | head -n 1)
+        if [ -z "$EXE" ]; then
+          echo "StakeholderGrouping executable not found"
+          exit 1
+        fi
+        for mode in vs v; do
+          echo "::group::Validation mode '$mode'"
+          # Progress is printed with carriage returns; turn them into line breaks and hide them.
+          "$EXE" "$mode" | tr '\r' '\n' > "validation-$mode.log"
+          grep -v -E '^[0-9]+/[0-9]+ \(' "validation-$mode.log" | tail -n 40
+          echo "::endgroup::"
+          if ! grep -qE '^Errored:[[:space:]]+0[[:space:]]*$' "validation-$mode.log"; then
+            echo "::error::Validation mode '$mode' reported errors, see validation-$mode.log"
+            exit 1
+          fi
+        done
+
+    - name: Upload validation logs
+      if: failure()
+      uses: actions/upload-artifact@v6
+      with:
+        name: validation-logs-${{ matrix.os }}-${{ matrix.build_type }}
+        path: ${{ steps.strings.outputs.build-output-dir }}/validation-*.log
+
+    - name: Upload Windows Executable
+      if: matrix.os == 'windows-latest'
+      uses: actions/upload-artifact@v6
+      with:
+        name: StakeholderGrouping-windows-${{ matrix.build_type }}
+        path: |
+          ${{ steps.strings.outputs.build-output-dir }}/bin/*/StakeholderGrouping.exe
+          ${{ steps.strings.outputs.build-output-dir }}/bin/*/stat/
+          ${{ steps.strings.outputs.build-output-dir }}/bin/*/runOnDedicatedCores.ps1
+
+    - name: Upload Linux Binary
+      if: matrix.os == 'ubuntu-latest'
+      uses: actions/upload-artifact@v6
+      with:
+        name: StakeholderGrouping-linux-${{ matrix.build_type }}
+        path: |
+          ${{ steps.strings.outputs.build-output-dir }}/bin/StakeholderGrouping
+          ${{ steps.strings.outputs.build-output-dir }}/bin/stat/
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v8
+        with:
+          path: artifacts
+
+      - name: Package and checksum
+        run: |
+          cd artifacts
+          for d in */; do
+            d=${d%/}
+            (cd "$d" && zip -r "../$d.zip" .)
+          done
+          sha256sum *.zip > SHA256SUMS.txt
+
+      - name: Create release
+        uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            artifacts/*.zip
+            artifacts/SHA256SUMS.txt
+          generate_release_notes: true

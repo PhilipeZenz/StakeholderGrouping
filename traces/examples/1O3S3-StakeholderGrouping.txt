@@ -1,0 +1,64 @@
+Objects:
+0 => 1.000   1 => 0.940   2 => 0.120   
+
+Stakeholders:
+0 => 1 (0.940) 0 (1.000) 2 (0.120)
+1 => 2 (0.120)
+2 => 1 (0.940) 2 (0.120)
+
+------------------------------
+Object(s) to process:
+0 1 2 
+
+Searching group ...    (new object was added)
+0 => 0 
+1 =>   
+2 =>   
+
+Group found:
+0 => 0 
+
+Choose:
+0 => 0                 (3 stakeholders remaining)
+
+======> (remaining objects)
+
+        Object(s) to process:
+        1 2 
+
+        Searching group ...    (new object was added)
+        1 =>   
+        2 => 1 
+
+        Group found:
+        2 => 1 
+
+        Choose:
+        2 => 1                 (2 stakeholders remaining)
+
+        ======> (remaining objects)
+
+                Object(s) to process:
+                2 
+
+                Searching group ...    (new object was added)
+                1 => 2 
+
+                Group found:
+                1 => 2 
+
+                Choose:
+                1 => 2                 (1 stakeholders remaining)
+
+        <=====
+                               (0 stakeholders remaining)
+
+<=====
+                       (0 stakeholders remaining)
+
+------------------------------
+Chosen objects:
+0 => 0 (1.000)
+1 => 2 (0.120)
+2 => 1 (0.940)
+

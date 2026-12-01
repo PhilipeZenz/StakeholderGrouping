@@ -1,0 +1,43 @@
+{
+	"ltex.language": "en-US",
+	"terminal.integrated.profiles.windows": {
+		"Developer PowerShell": {
+			"path": "powershell.exe",
+			"args": [
+				"-noe",
+				"-c",
+				"& 'C:/Program Files/Microsoft Visual Studio/2022/Community/Common7/Tools/Launch-VsDevShell.ps1' -Arch amd64 -HostArch amd64"
+			],
+			"icon": "terminal-powershell"
+		}
+	},
+	"terminal.integrated.defaultProfile.windows": "Developer PowerShell",
+	"[python]": {
+		"editor.formatOnSave": true,
+		"editor.codeActionsOnSave": {
+			"source.organizeImports": "explicit"
+		},
+		"editor.defaultFormatter": "charliermarsh.ruff",
+		"editor.insertSpaces": true,
+		"editor.tabSize": 4,
+		"editor.detectIndentation": false
+	},
+	"cSpell.words": [
+		"infty",
+		"Injective",
+		"mathbb",
+		"mathcal",
+		"matplotlib",
+		"matroid",
+		"Matroids",
+		"MSVC",
+		"pqbf",
+		"pqha",
+		"pqmg",
+		"pqsg",
+		"pqssp",
+		"pycache",
+		"semigroup",
+		"underflows"
+	]
+}

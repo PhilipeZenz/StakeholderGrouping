@@ -1,0 +1,179 @@
+Objects:
+0 => 0.590   1 => 0.850   2 => 0.860   3 => 0.850   4 => 0.620   5 => 0.380   6 => 0.300   7 => 0.050   8 => 0.270   9 => 0.480
+
+
+Stakeholders:
+0 => 4 (0.620) 9 (0.480) 0 (0.590) 3 (0.850) 6 (0.300) 1 (0.850) 7 (0.050) 2 (0.860) 8 (0.270)
+1 => 9 (0.480) 1 (0.850) 0 (0.590) 3 (0.850) 8 (0.270)
+2 => 3 (0.850) 0 (0.590) 9 (0.480) 2 (0.860)
+3 => 1 (0.850) 3 (0.850) 6 (0.300) 2 (0.860) 7 (0.050) 8 (0.270) 5 (0.380) 9 (0.480) 4 (0.620)
+4 => 2 (0.860) 6 (0.300) 7 (0.050) 3 (0.850)
+
+------------------------------
+Object(s) to process:
+2 1 3 4 0 9 5 6 8 7 
+
+Searching group ...    (new object was added)
+0 => 2 
+1 =>   
+2 => 2 
+3 => 2 
+4 => 2 
+
+No group found!        (9 objects remaining)
+
+Searching group ...    (new object was added)
+0 => 2 1 
+1 =>   1 
+2 => 2   
+3 => 2 1 
+4 => 2   
+
+No group found!        (8 objects remaining)
+
+Searching group ...    (new object was added)
+0 => 2 1 3 
+1 =>   1 3 
+2 => 2   3 
+3 => 2 1 3 
+4 => 2   3 
+
+No group found!        (7 objects remaining)
+
+Searching group ...    (new object was added)
+0 => 2 1 3 4 
+1 =>   1 3   
+2 => 2   3   
+3 => 2 1 3 4 
+4 => 2   3   
+
+No group found!        (6 objects remaining)
+
+Searching group ...    (new object was added)
+0 => 2 1 3 4 0 
+1 =>   1 3   0 
+2 => 2   3   0 
+3 => 2 1 3 4   
+4 => 2   3     
+
+Group found:
+0 => 2 1 3 4 0 
+1 =>   1 3   0 
+2 => 2   3   0 
+3 => 2 1 3 4   
+4 => 2   3     
+
+Choose:
+0 => 2                 (9 stakeholders remaining)
+
+======> (group)
+
+        Object(s) to process:
+        1 3 4 0 
+
+        Searching group ...    (new object was added)
+        1 => 1 
+        2 =>   
+        3 => 1 
+        4 =>   
+
+        No group found!        (3 objects remaining)
+
+        Searching group ...    (new object was added)
+        1 => 1 3 
+        2 =>   3 
+        3 => 1 3 
+        4 =>   3 
+
+        No group found!        (2 objects remaining)
+
+        Searching group ...    (new object was added)
+        1 => 1 3   
+        2 =>   3   
+        3 => 1 3 4 
+        4 =>   3   
+
+        Group found:
+        3 => 4 
+
+        Choose:
+        3 => 4                 (4 stakeholders remaining)
+
+        ======> (remaining objects)
+
+                Object(s) to process:
+                3 1 0 
+
+                Searching group ...    (new object was added)
+                1 => 3 
+                2 => 3 
+                4 => 3 
+
+                No group found!        (2 objects remaining)
+
+                Searching group ...    (new object was added)
+                1 => 3 1 
+                2 => 3   
+                4 => 3   
+
+                Group found:
+                1 => 1 
+
+                Choose:
+                1 => 1                 (3 stakeholders remaining)
+
+                ======> (remaining objects)
+
+                        Object(s) to process:
+                        3 0 
+
+                        Searching group ...    (new object was added)
+                        2 => 3 
+                        4 => 3 
+
+                        No group found!        (1 objects remaining)
+
+                        Searching group ...    (new object was added)
+                        2 => 3 0 
+                        4 => 3   
+
+                        Group found:
+                        2 => 0 
+
+                        Choose:
+                        2 => 0                 (2 stakeholders remaining)
+
+                        ======> (remaining objects)
+
+                                Object(s) to process:
+                                3 
+
+                                Searching group ...    (new object was added)
+                                4 => 3 
+
+                                Group found:
+                                4 => 3 
+
+                                Choose:
+                                4 => 3                 (1 stakeholders remaining)
+
+                        <=====
+                                               (0 stakeholders remaining)
+
+                <=====
+                                       (0 stakeholders remaining)
+
+        <=====
+                               (0 stakeholders remaining)
+
+<=====
+                       (0 stakeholders remaining)
+
+------------------------------
+Chosen objects:
+0 => 2 (0.860)
+1 => 1 (0.850)
+2 => 0 (0.590)
+3 => 4 (0.620)
+4 => 3 (0.850)
+

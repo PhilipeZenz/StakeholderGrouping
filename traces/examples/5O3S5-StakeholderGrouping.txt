@@ -1,0 +1,44 @@
+Objects:
+0 => 1.000   1 => 0.940   2 => 0.120   
+
+Stakeholders:
+0 => 2 (0.120) 0 (1.000) 1 (0.940)
+1 => 0 (1.000)
+2 => 2 (0.120) 0 (1.000)
+3 => 0 (1.000) 1 (0.940)
+4 => 2 (0.120) 1 (0.940) 0 (1.000)
+
+------------------------------
+Object(s) to process:
+0 1 2 
+
+Searching group ...    (new object was added)
+0 => 0 
+1 => 0 
+2 => 0 
+3 => 0 
+4 => 0 
+
+No group found!        (2 objects remaining)
+
+Searching group ...    (new object was added)
+0 => 0 1 
+1 => 0   
+2 => 0   
+3 => 0 1 
+4 => 0 1 
+
+No group found!        (1 objects remaining)
+
+Searching group ...    (new object was added)
+0 => 0 1 2 
+1 => 0     
+2 => 0   2 
+3 => 0 1   
+4 => 0 1 2 
+
+No group found!        (0 objects remaining)
+
+------------------------------
+not solvable
+

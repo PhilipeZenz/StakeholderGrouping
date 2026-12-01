@@ -1,0 +1,38 @@
+Objects:
+0 => 0.590   1 => 0.850   2 => 0.860   3 => 0.850   4 => 0.620   
+
+Stakeholders:
+0 => 2 (0.860) 0 (0.590)
+1 => 0 (0.590) 2 (0.860)
+2 => 2 (0.860)
+
+------------------------------
+Object(s) to process:
+2 1 3 4 0 
+
+Searching group ...    (new object was added)
+0 => 2 
+1 => 2 
+2 => 2 
+
+No group found!        (4 objects remaining)
+
+No (more) stakeholder interested:
+1
+
+No (more) stakeholder interested:
+3
+
+No (more) stakeholder interested:
+4
+
+Searching group ...    (new object was added)
+0 => 2 0 
+1 => 2 0 
+2 => 2   
+
+No group found!        (0 objects remaining)
+
+------------------------------
+not solvable
+
